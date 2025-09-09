@@ -1,0 +1,1771 @@
+{
+  "tenant_id": "default",
+  "products": [
+    {
+      "id": "default_prod_001",
+      "name": "Essential Casual",
+      "description": "A versatile and timeless casual. available in Navy, Pink, made from high-quality cotton.",
+      "image_url": "https://example.com/images/dresses_casual_default_prod_001.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Navy",
+        "Pink"
+      ],
+      "style": "Casual",
+      "price": 165.37
+    },
+    {
+      "id": "default_prod_002",
+      "name": "Essential Navy Cocktail",
+      "description": "A trendy and fashionable cocktail. perfect for parties and social events.",
+      "image_url": "https://example.com/images/dresses_cocktail_default_prod_002.jpg",
+      "size": [
+        "L",
+        "XL",
+        "XS"
+      ],
+      "color": [
+        "Navy"
+      ],
+      "style": "Cocktail",
+      "price": 83.2
+    },
+    {
+      "id": "default_prod_003",
+      "name": "Incredible Business",
+      "description": "A modern and chic business.",
+      "image_url": "https://example.com/images/dresses_business_default_prod_003.jpg",
+      "size": [
+        "L",
+        "M",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Green"
+      ],
+      "style": "Business",
+      "price": 112.4
+    },
+    {
+      "id": "default_prod_004",
+      "name": "Outstanding Evening",
+      "description": "A trendy and fashionable evening. perfect for formal events and special occasions.",
+      "image_url": "https://example.com/images/dresses_evening_default_prod_004.jpg",
+      "size": [
+        "L",
+        "S",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Navy"
+      ],
+      "style": "Evening",
+      "price": 250.28
+    },
+    {
+      "id": "default_prod_005",
+      "name": "Elegant Cotton Casual",
+      "description": "A elegant and sophisticated casual. available in Navy, Purple, ideal for everyday wear and relaxed settings.",
+      "image_url": "https://example.com/images/dresses_casual_default_prod_005.jpg",
+      "size": [
+        "L",
+        "S",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Navy",
+        "Purple"
+      ],
+      "style": "Casual",
+      "price": 288.07
+    },
+    {
+      "id": "default_prod_006",
+      "name": "Classic Pink Evening",
+      "description": "A modern and chic evening.",
+      "image_url": "https://example.com/images/dresses_evening_default_prod_006.jpg",
+      "size": [
+        "M",
+        "S",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Pink"
+      ],
+      "style": "Evening",
+      "price": 77.81
+    },
+    {
+      "id": "default_prod_007",
+      "name": "Sophisticated Maxi",
+      "description": "A versatile and timeless maxi. made from high-quality polyester.",
+      "image_url": "https://example.com/images/dresses_maxi_default_prod_007.jpg",
+      "size": [
+        "M",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Yellow"
+      ],
+      "style": "Maxi",
+      "price": 133.47
+    },
+    {
+      "id": "default_prod_008",
+      "name": "Premium White Business",
+      "description": "A versatile and timeless business. available in White, Navy, made from high-quality knit.",
+      "image_url": "https://example.com/images/dresses_business_default_prod_008.jpg",
+      "size": [
+        "L",
+        "M",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "White",
+        "Navy"
+      ],
+      "style": "Business",
+      "price": 230.41
+    },
+    {
+      "id": "default_prod_009",
+      "name": "Fabulous Burgundy Business",
+      "description": "A flattering and comfortable business. available in Burgundy, Black.",
+      "image_url": "https://example.com/images/dresses_business_default_prod_009.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Burgundy",
+        "Black"
+      ],
+      "style": "Business",
+      "price": 229.57
+    },
+    {
+      "id": "default_prod_010",
+      "name": "Chic Navy Wool Cocktail",
+      "description": "A comfortable and stylish cocktail. available in Navy, Yellow, Green.",
+      "image_url": "https://example.com/images/dresses_cocktail_default_prod_010.jpg",
+      "size": [
+        "M",
+        "S",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Navy",
+        "Yellow",
+        "Green"
+      ],
+      "style": "Cocktail",
+      "price": 96.12
+    },
+    {
+      "id": "default_prod_011",
+      "name": "Chic Black Cocktail",
+      "description": "A classic and refined cocktail. available in Black, Green, made from high-quality chiffon, perfect for parties and social events.",
+      "image_url": "https://example.com/images/dresses_cocktail_default_prod_011.jpg",
+      "size": [
+        "L",
+        "M",
+        "XS"
+      ],
+      "color": [
+        "Black",
+        "Green"
+      ],
+      "style": "Cocktail",
+      "price": 199.73
+    },
+    {
+      "id": "default_prod_012",
+      "name": "Amazing Burgundy Summer",
+      "description": "A comfortable and stylish summer.",
+      "image_url": "https://example.com/images/dresses_summer_default_prod_012.jpg",
+      "size": [
+        "M",
+        "S",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Burgundy"
+      ],
+      "style": "Summer",
+      "price": 173.26
+    },
+    {
+      "id": "default_prod_013",
+      "name": "Gorgeous Green Suede Evening",
+      "description": "A classic and refined evening. perfect for formal events and special occasions.",
+      "image_url": "https://example.com/images/dresses_evening_default_prod_013.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XL"
+      ],
+      "color": [
+        "Green"
+      ],
+      "style": "Evening",
+      "price": 47.02
+    },
+    {
+      "id": "default_prod_014",
+      "name": "Classic Navy Summer",
+      "description": "A classic and refined summer. available in Navy, Green, made from high-quality suede.",
+      "image_url": "https://example.com/images/dresses_summer_default_prod_014.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XS"
+      ],
+      "color": [
+        "Navy",
+        "Green"
+      ],
+      "style": "Summer",
+      "price": 84.03
+    },
+    {
+      "id": "default_prod_015",
+      "name": "Outstanding Casual",
+      "description": "A flattering and comfortable casual. ideal for everyday wear and relaxed settings.",
+      "image_url": "https://example.com/images/dresses_casual_default_prod_015.jpg",
+      "size": [
+        "L",
+        "M",
+        "S"
+      ],
+      "color": [
+        "White"
+      ],
+      "style": "Casual",
+      "price": 284.81
+    },
+    {
+      "id": "default_prod_016",
+      "name": "Vintage Yellow Business",
+      "description": "A elegant and sophisticated business.",
+      "image_url": "https://example.com/images/dresses_business_default_prod_016.jpg",
+      "size": [
+        "S",
+        "XL"
+      ],
+      "color": [
+        "Yellow"
+      ],
+      "style": "Business",
+      "price": 223.87
+    },
+    {
+      "id": "default_prod_017",
+      "name": "Classic Denim Business",
+      "description": "A perfect for special occasions business. available in Black, White, made from high-quality linen.",
+      "image_url": "https://example.com/images/dresses_business_default_prod_017.jpg",
+      "size": [
+        "L",
+        "XXL"
+      ],
+      "color": [
+        "Black",
+        "White"
+      ],
+      "style": "Business",
+      "price": 161.0
+    },
+    {
+      "id": "default_prod_018",
+      "name": "Perfect Black Casual",
+      "description": "A perfect for special occasions casual. available in Black, Purple, Yellow, made from high-quality velvet, ideal for everyday wear and relaxed settings.",
+      "image_url": "https://example.com/images/dresses_casual_default_prod_018.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Black",
+        "Purple",
+        "Yellow"
+      ],
+      "style": "Casual",
+      "price": 105.47
+    },
+    {
+      "id": "default_prod_019",
+      "name": "Casual Blue Casual",
+      "description": "A flattering and comfortable casual. made from high-quality knit, ideal for everyday wear and relaxed settings.",
+      "image_url": "https://example.com/images/dresses_casual_default_prod_019.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Blue"
+      ],
+      "style": "Casual",
+      "price": 73.24
+    },
+    {
+      "id": "default_prod_020",
+      "name": "Essential Burgundy Evening",
+      "description": "A elegant and sophisticated evening. available in Burgundy, Yellow, made from high-quality suede.",
+      "image_url": "https://example.com/images/dresses_evening_default_prod_020.jpg",
+      "size": [
+        "M",
+        "S",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Burgundy",
+        "Yellow"
+      ],
+      "style": "Evening",
+      "price": 105.44
+    },
+    {
+      "id": "default_prod_021",
+      "name": "Luxurious Polo",
+      "description": "A stylish and comfortable polo. available in White, Black, made from high-quality polyester.",
+      "image_url": "https://example.com/images/tops_polo_default_prod_021.jpg",
+      "size": [
+        "L",
+        "S",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "White",
+        "Black"
+      ],
+      "style": "Polo",
+      "price": 42.74
+    },
+    {
+      "id": "default_prod_022",
+      "name": "Elegant Sweater",
+      "description": "A comfortable everyday wear sweater.",
+      "image_url": "https://example.com/images/tops_sweater_default_prod_022.jpg",
+      "size": [
+        "S",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Black"
+      ],
+      "style": "Sweater",
+      "price": 42.99
+    },
+    {
+      "id": "default_prod_023",
+      "name": "Vintage Beige Polo",
+      "description": "A premium quality material polo.",
+      "image_url": "https://example.com/images/tops_polo_default_prod_023.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Beige"
+      ],
+      "style": "Polo",
+      "price": 61.18
+    },
+    {
+      "id": "default_prod_024",
+      "name": "Designer Red Blouse",
+      "description": "A soft and breathable fabric blouse. available in Red, White, made from high-quality linen.",
+      "image_url": "https://example.com/images/tops_blouse_default_prod_024.jpg",
+      "size": [
+        "M",
+        "S",
+        "XL"
+      ],
+      "color": [
+        "Red",
+        "White"
+      ],
+      "style": "Blouse",
+      "price": 23.14
+    },
+    {
+      "id": "default_prod_025",
+      "name": "Sophisticated Green Sweater",
+      "description": "A casual and relaxed fit sweater. available in Green, Cream.",
+      "image_url": "https://example.com/images/tops_sweater_default_prod_025.jpg",
+      "size": [
+        "L",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Green",
+        "Cream"
+      ],
+      "style": "Sweater",
+      "price": 85.0
+    },
+    {
+      "id": "default_prod_026",
+      "name": "Fabulous Black T-Shirt",
+      "description": "A comfortable everyday wear t-shirt. available in Black, Pink.",
+      "image_url": "https://example.com/images/tops_t-shirt_default_prod_026.jpg",
+      "size": [
+        "S",
+        "XXL"
+      ],
+      "color": [
+        "Black",
+        "Pink"
+      ],
+      "style": "T-Shirt",
+      "price": 97.36
+    },
+    {
+      "id": "default_prod_027",
+      "name": "Stunning Pink Hoodie",
+      "description": "A soft and breathable fabric hoodie.",
+      "image_url": "https://example.com/images/tops_hoodie_default_prod_027.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XXL"
+      ],
+      "color": [
+        "Pink"
+      ],
+      "style": "Hoodie",
+      "price": 80.13
+    },
+    {
+      "id": "default_prod_028",
+      "name": "Vintage Polyester Cardigan",
+      "description": "A premium quality material cardigan. available in Green, Beige, Gray.",
+      "image_url": "https://example.com/images/tops_cardigan_default_prod_028.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Green",
+        "Beige",
+        "Gray"
+      ],
+      "style": "Cardigan",
+      "price": 128.92
+    },
+    {
+      "id": "default_prod_029",
+      "name": "Designer Pink Polo",
+      "description": "A soft and breathable fabric polo.",
+      "image_url": "https://example.com/images/tops_polo_default_prod_029.jpg",
+      "size": [
+        "L",
+        "S",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Pink"
+      ],
+      "style": "Polo",
+      "price": 36.95
+    },
+    {
+      "id": "default_prod_030",
+      "name": "Perfect Black Hoodie",
+      "description": "A comfortable everyday wear hoodie. made from high-quality leather.",
+      "image_url": "https://example.com/images/tops_hoodie_default_prod_030.jpg",
+      "size": [
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Black"
+      ],
+      "style": "Hoodie",
+      "price": 81.16
+    },
+    {
+      "id": "default_prod_031",
+      "name": "Stunning Red Linen Polo",
+      "description": "A premium quality material polo. made from high-quality mesh.",
+      "image_url": "https://example.com/images/tops_polo_default_prod_031.jpg",
+      "size": [
+        "L",
+        "M",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Red"
+      ],
+      "style": "Polo",
+      "price": 25.6
+    },
+    {
+      "id": "default_prod_032",
+      "name": "Perfect Blouse",
+      "description": "A soft and breathable fabric blouse. available in Black, Pink, Beige.",
+      "image_url": "https://example.com/images/tops_blouse_default_prod_032.jpg",
+      "size": [
+        "L",
+        "S",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Black",
+        "Pink",
+        "Beige"
+      ],
+      "style": "Blouse",
+      "price": 118.91
+    },
+    {
+      "id": "default_prod_033",
+      "name": "Stunning Green Polo",
+      "description": "A stylish and comfortable polo. made from high-quality suede.",
+      "image_url": "https://example.com/images/tops_polo_default_prod_033.jpg",
+      "size": [
+        "M",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Green"
+      ],
+      "style": "Polo",
+      "price": 84.32
+    },
+    {
+      "id": "default_prod_034",
+      "name": "Luxurious Blouse",
+      "description": "A casual and relaxed fit blouse. available in Black, Beige, made from high-quality chiffon.",
+      "image_url": "https://example.com/images/tops_blouse_default_prod_034.jpg",
+      "size": [
+        "L",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Black",
+        "Beige"
+      ],
+      "style": "Blouse",
+      "price": 113.02
+    },
+    {
+      "id": "default_prod_035",
+      "name": "Casual Blue Hoodie",
+      "description": "A professional and polished hoodie. available in Blue, Beige, made from high-quality mesh.",
+      "image_url": "https://example.com/images/tops_hoodie_default_prod_035.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XXL"
+      ],
+      "color": [
+        "Blue",
+        "Beige"
+      ],
+      "style": "Hoodie",
+      "price": 139.63
+    },
+    {
+      "id": "default_prod_036",
+      "name": "Casual Polo",
+      "description": "A soft and breathable fabric polo. available in Gray, Pink, made from high-quality suede.",
+      "image_url": "https://example.com/images/tops_polo_default_prod_036.jpg",
+      "size": [
+        "L",
+        "S",
+        "XL",
+        "XS"
+      ],
+      "color": [
+        "Gray",
+        "Pink"
+      ],
+      "style": "Polo",
+      "price": 96.16
+    },
+    {
+      "id": "default_prod_037",
+      "name": "Chic Tank Top",
+      "description": "A professional and polished tank top. made from high-quality denim.",
+      "image_url": "https://example.com/images/tops_tank top_default_prod_037.jpg",
+      "size": [
+        "M",
+        "XXL"
+      ],
+      "color": [
+        "Pink"
+      ],
+      "style": "Tank Top",
+      "price": 100.82
+    },
+    {
+      "id": "default_prod_038",
+      "name": "Designer Sweater",
+      "description": "A soft and breathable fabric sweater.",
+      "image_url": "https://example.com/images/tops_sweater_default_prod_038.jpg",
+      "size": [
+        "L",
+        "M",
+        "XS"
+      ],
+      "color": [
+        "Pink"
+      ],
+      "style": "Sweater",
+      "price": 115.46
+    },
+    {
+      "id": "default_prod_039",
+      "name": "Gorgeous Tank Top",
+      "description": "A premium quality material tank top. available in Gray, Beige.",
+      "image_url": "https://example.com/images/tops_tank top_default_prod_039.jpg",
+      "size": [
+        "L",
+        "M",
+        "S",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Gray",
+        "Beige"
+      ],
+      "style": "Tank Top",
+      "price": 27.94
+    },
+    {
+      "id": "default_prod_040",
+      "name": "Perfect Cream Sweater",
+      "description": "A stylish and comfortable sweater. available in Cream, Black, made from high-quality polyester.",
+      "image_url": "https://example.com/images/tops_sweater_default_prod_040.jpg",
+      "size": [
+        "L",
+        "S",
+        "XL",
+        "XS"
+      ],
+      "color": [
+        "Cream",
+        "Black"
+      ],
+      "style": "Sweater",
+      "price": 56.54
+    },
+    {
+      "id": "default_prod_041",
+      "name": "Sophisticated Navy Trousers",
+      "description": "A versatile and practical trousers. made from high-quality canvas.",
+      "image_url": "https://example.com/images/bottoms_trousers_default_prod_041.jpg",
+      "size": [
+        "36",
+        "38",
+        "XL"
+      ],
+      "color": [
+        "Navy"
+      ],
+      "style": "Trousers",
+      "price": 160.45
+    },
+    {
+      "id": "default_prod_042",
+      "name": "Amazing Trousers",
+      "description": "A comfortable stretch fabric trousers.",
+      "image_url": "https://example.com/images/bottoms_trousers_default_prod_042.jpg",
+      "size": [
+        "32",
+        "36",
+        "L"
+      ],
+      "color": [
+        "Navy"
+      ],
+      "style": "Trousers",
+      "price": 122.92
+    },
+    {
+      "id": "default_prod_043",
+      "name": "Vintage Gray Trousers",
+      "description": "A versatile and practical trousers. made from high-quality denim.",
+      "image_url": "https://example.com/images/bottoms_trousers_default_prod_043.jpg",
+      "size": [
+        "34",
+        "38",
+        "M",
+        "XL"
+      ],
+      "color": [
+        "Gray"
+      ],
+      "style": "Trousers",
+      "price": 71.02
+    },
+    {
+      "id": "default_prod_044",
+      "name": "Stunning Silk Shorts",
+      "description": "A classic and timeless style shorts. made from high-quality velvet.",
+      "image_url": "https://example.com/images/bottoms_shorts_default_prod_044.jpg",
+      "size": [
+        "30",
+        "34",
+        "XS"
+      ],
+      "color": [
+        "Navy"
+      ],
+      "style": "Shorts",
+      "price": 87.7
+    },
+    {
+      "id": "default_prod_045",
+      "name": "Fabulous Olive Jeans",
+      "description": "A modern and trendy design jeans.",
+      "image_url": "https://example.com/images/bottoms_jeans_default_prod_045.jpg",
+      "size": [
+        "32",
+        "34",
+        "36",
+        "38",
+        "XL"
+      ],
+      "color": [
+        "Olive"
+      ],
+      "style": "Jeans",
+      "price": 156.37
+    },
+    {
+      "id": "default_prod_046",
+      "name": "Luxurious Brown Shorts",
+      "description": "A high-quality construction shorts. available in Brown, Black, made from high-quality leather.",
+      "image_url": "https://example.com/images/bottoms_shorts_default_prod_046.jpg",
+      "size": [
+        "30",
+        "32",
+        "34",
+        "38",
+        "M",
+        "S"
+      ],
+      "color": [
+        "Brown",
+        "Black"
+      ],
+      "style": "Shorts",
+      "price": 87.51
+    },
+    {
+      "id": "default_prod_047",
+      "name": "Designer Leggings",
+      "description": "A modern and trendy design leggings. available in Khaki, Navy.",
+      "image_url": "https://example.com/images/bottoms_leggings_default_prod_047.jpg",
+      "size": [
+        "28",
+        "30",
+        "36",
+        "S"
+      ],
+      "color": [
+        "Khaki",
+        "Navy"
+      ],
+      "style": "Leggings",
+      "price": 193.34
+    },
+    {
+      "id": "default_prod_048",
+      "name": "Amazing Olive Jeans",
+      "description": "A flattering fit and cut jeans.",
+      "image_url": "https://example.com/images/bottoms_jeans_default_prod_048.jpg",
+      "size": [
+        "30",
+        "34",
+        "36",
+        "L",
+        "M",
+        "XXL"
+      ],
+      "color": [
+        "Olive"
+      ],
+      "style": "Jeans",
+      "price": 194.15
+    },
+    {
+      "id": "default_prod_049",
+      "name": "Vintage Brown Jeans",
+      "description": "A high-quality construction jeans.",
+      "image_url": "https://example.com/images/bottoms_jeans_default_prod_049.jpg",
+      "size": [
+        "34",
+        "S"
+      ],
+      "color": [
+        "Brown"
+      ],
+      "style": "Jeans",
+      "price": 139.61
+    },
+    {
+      "id": "default_prod_050",
+      "name": "Fabulous Leggings",
+      "description": "A flattering fit and cut leggings.",
+      "image_url": "https://example.com/images/bottoms_leggings_default_prod_050.jpg",
+      "size": [
+        "36",
+        "38",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Navy"
+      ],
+      "style": "Leggings",
+      "price": 161.03
+    },
+    {
+      "id": "default_prod_051",
+      "name": "Gorgeous Blue Skirt",
+      "description": "A durable and long-lasting skirt.",
+      "image_url": "https://example.com/images/bottoms_skirt_default_prod_051.jpg",
+      "size": [
+        "28",
+        "30",
+        "34",
+        "M",
+        "XXL"
+      ],
+      "color": [
+        "Blue"
+      ],
+      "style": "Skirt",
+      "price": 93.83
+    },
+    {
+      "id": "default_prod_052",
+      "name": "Gorgeous Denim Skirt",
+      "description": "A modern and trendy design skirt.",
+      "image_url": "https://example.com/images/bottoms_skirt_default_prod_052.jpg",
+      "size": [
+        "36",
+        "S",
+        "XXL"
+      ],
+      "color": [
+        "Burgundy"
+      ],
+      "style": "Skirt",
+      "price": 188.81
+    },
+    {
+      "id": "default_prod_053",
+      "name": "Stylish Leggings",
+      "description": "A durable and long-lasting leggings. available in Olive, White.",
+      "image_url": "https://example.com/images/bottoms_leggings_default_prod_053.jpg",
+      "size": [
+        "34",
+        "XL",
+        "XXL"
+      ],
+      "color": [
+        "Olive",
+        "White"
+      ],
+      "style": "Leggings",
+      "price": 64.66
+    },
+    {
+      "id": "default_prod_054",
+      "name": "Perfect Gray Denim Joggers",
+      "description": "A durable and long-lasting joggers. available in Gray, White.",
+      "image_url": "https://example.com/images/bottoms_joggers_default_prod_054.jpg",
+      "size": [
+        "28",
+        "36",
+        "38",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Gray",
+        "White"
+      ],
+      "style": "Joggers",
+      "price": 180.83
+    },
+    {
+      "id": "default_prod_055",
+      "name": "Amazing Leggings",
+      "description": "A versatile and practical leggings. made from high-quality linen.",
+      "image_url": "https://example.com/images/bottoms_leggings_default_prod_055.jpg",
+      "size": [
+        "L",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "Black"
+      ],
+      "style": "Leggings",
+      "price": 167.32
+    },
+    {
+      "id": "default_prod_056",
+      "name": "Beautiful Gray Leggings",
+      "description": "A perfect for any occasion leggings. made from high-quality mesh.",
+      "image_url": "https://example.com/images/bottoms_leggings_default_prod_056.jpg",
+      "size": [
+        "M",
+        "S"
+      ],
+      "color": [
+        "Gray"
+      ],
+      "style": "Leggings",
+      "price": 90.72
+    },
+    {
+      "id": "default_prod_057",
+      "name": "Designer Black Skirt",
+      "description": "A comfortable stretch fabric skirt.",
+      "image_url": "https://example.com/images/bottoms_skirt_default_prod_057.jpg",
+      "size": [
+        "28",
+        "38",
+        "M",
+        "XS"
+      ],
+      "color": [
+        "Black"
+      ],
+      "style": "Skirt",
+      "price": 119.66
+    },
+    {
+      "id": "default_prod_058",
+      "name": "Perfect Chiffon Chinos",
+      "description": "A high-quality construction chinos. available in Brown, Black.",
+      "image_url": "https://example.com/images/bottoms_chinos_default_prod_058.jpg",
+      "size": [
+        "32",
+        "XS"
+      ],
+      "color": [
+        "Brown",
+        "Black"
+      ],
+      "style": "Chinos",
+      "price": 107.43
+    },
+    {
+      "id": "default_prod_059",
+      "name": "Chic White Jeans",
+      "description": "A classic and timeless style jeans.",
+      "image_url": "https://example.com/images/bottoms_jeans_default_prod_059.jpg",
+      "size": [
+        "M",
+        "XL",
+        "XS",
+        "XXL"
+      ],
+      "color": [
+        "White"
+      ],
+      "style": "Jeans",
+      "price": 90.65
+    },
+    {
+      "id": "default_prod_060",
+      "name": "Luxurious Trousers",
+      "description": "A modern and trendy design trousers.",
+      "image_url": "https://example.com/images/bottoms_trousers_default_prod_060.jpg",
+      "size": [
+        "28",
+        "36",
+        "XXL"
+      ],
+      "color": [
+        "Black"
+      ],
+      "style": "Trousers",
+      "price": 78.59
+    },
+    {
+      "id": "default_prod_061",
+      "name": "Premium Denim Sneakers",
+      "description": "A comfortable all-day wear sneakers. available in Silver, Brown, Black, made from high-quality silk.",
+      "image_url": "https://example.com/images/shoes_sneakers_default_prod_061.jpg",
+      "size": [
+        "5",
+        "6",
+        "6.5",
+        "9"
+      ],
+      "color": [
+        "Silver",
+        "Brown",
+        "Black"
+      ],
+      "style": "Sneakers",
+      "price": 45.45
+    },
+    {
+      "id": "default_prod_062",
+      "name": "Beautiful Silver Sandals",
+      "description": "A stylish and versatile sandals.",
+      "image_url": "https://example.com/images/shoes_sandals_default_prod_062.jpg",
+      "size": [
+        "10",
+        "11",
+        "5",
+        "6.5",
+        "9"
+      ],
+      "color": [
+        "Silver"
+      ],
+      "style": "Sandals",
+      "price": 56.6
+    },
+    {
+      "id": "default_prod_063",
+      "name": "Beautiful Boots",
+      "description": "A elegant and sophisticated boots. made from high-quality satin.",
+      "image_url": "https://example.com/images/shoes_boots_default_prod_063.jpg",
+      "size": [
+        "10",
+        "6",
+        "8.5"
+      ],
+      "color": [
+        "Brown"
+      ],
+      "style": "Boots",
+      "price": 361.23
+    },
+    {
+      "id": "default_prod_064",
+      "name": "Perfect Beige Sneakers",
+      "description": "A durable and well-crafted sneakers. available in Beige, Gray, made from high-quality knit.",
+      "image_url": "https://example.com/images/shoes_sneakers_default_prod_064.jpg",
+      "size": [
+        "6",
+        "6.5",
+        "7.5"
+      ],
+      "color": [
+        "Beige",
+        "Gray"
+      ],
+      "style": "Sneakers",
+      "price": 313.66
+    },
+    {
+      "id": "default_prod_065",
+      "name": "Premium White Sandals",
+      "description": "A elegant and sophisticated sandals. available in White, Silver, made from high-quality denim.",
+      "image_url": "https://example.com/images/shoes_sandals_default_prod_065.jpg",
+      "size": [
+        "6.5",
+        "8",
+        "8.5"
+      ],
+      "color": [
+        "White",
+        "Silver"
+      ],
+      "style": "Sandals",
+      "price": 318.69
+    },
+    {
+      "id": "default_prod_066",
+      "name": "Classic Silver Oxfords",
+      "description": "A perfect for any occasion oxfords. made from high-quality mesh.",
+      "image_url": "https://example.com/images/shoes_oxfords_default_prod_066.jpg",
+      "size": [
+        "10",
+        "7",
+        "7.5",
+        "9.5"
+      ],
+      "color": [
+        "Silver"
+      ],
+      "style": "Oxfords",
+      "price": 284.35
+    },
+    {
+      "id": "default_prod_067",
+      "name": "Chic Gray Linen Heels",
+      "description": "A casual and comfortable heels.",
+      "image_url": "https://example.com/images/shoes_heels_default_prod_067.jpg",
+      "size": [
+        "5.5",
+        "8"
+      ],
+      "color": [
+        "Gray"
+      ],
+      "style": "Heels",
+      "price": 379.62
+    },
+    {
+      "id": "default_prod_068",
+      "name": "Designer White Sandals",
+      "description": "A comfortable all-day wear sandals. made from high-quality linen.",
+      "image_url": "https://example.com/images/shoes_sandals_default_prod_068.jpg",
+      "size": [
+        "10",
+        "10.5",
+        "11",
+        "5"
+      ],
+      "color": [
+        "White"
+      ],
+      "style": "Sandals",
+      "price": 234.9
+    },
+    {
+      "id": "default_prod_069",
+      "name": "Amazing Gold Heels",
+      "description": "A elegant and sophisticated heels. available in Gold, Brown.",
+      "image_url": "https://example.com/images/shoes_heels_default_prod_069.jpg",
+      "size": [
+        "10",
+        "11",
+        "7",
+        "8",
+        "9.5"
+      ],
+      "color": [
+        "Gold",
+        "Brown"
+      ],
+      "style": "Heels",
+      "price": 265.19
+    },
+    {
+      "id": "default_prod_070",
+      "name": "Designer Gold Boots",
+      "description": "A premium leather construction boots. available in Gold, Red, made from high-quality polyester.",
+      "image_url": "https://example.com/images/shoes_boots_default_prod_070.jpg",
+      "size": [
+        "10.5",
+        "11",
+        "5.5"
+      ],
+      "color": [
+        "Gold",
+        "Red"
+      ],
+      "style": "Boots",
+      "price": 121.07
+    },
+    {
+      "id": "default_prod_071",
+      "name": "Essential Navy Heels",
+      "description": "A stylish and versatile heels. made from high-quality cotton.",
+      "image_url": "https://example.com/images/shoes_heels_default_prod_071.jpg",
+      "size": [
+        "11",
+        "7",
+        "8.5",
+        "9"
+      ],
+      "color": [
+        "Navy"
+      ],
+      "style": "Heels",
+      "price": 390.19
+    },
+    {
+      "id": "default_prod_072",
+      "name": "Stunning Oxfords",
+      "description": "A durable and well-crafted oxfords.",
+      "image_url": "https://example.com/images/shoes_oxfords_default_prod_072.jpg",
+      "size": [
+        "10",
+        "10.5",
+        "5",
+        "5.5",
+        "8.5"
+      ],
+      "color": [
+        "Silver"
+      ],
+      "style": "Oxfords",
+      "price": 327.21
+    },
+    {
+      "id": "default_prod_073",
+      "name": "Stunning Red Heels",
+      "description": "A premium leather construction heels.",
+      "image_url": "https://example.com/images/shoes_heels_default_prod_073.jpg",
+      "size": [
+        "10.5",
+        "6.5",
+        "8",
+        "8.5"
+      ],
+      "color": [
+        "Red"
+      ],
+      "style": "Heels",
+      "price": 217.75
+    },
+    {
+      "id": "default_prod_074",
+      "name": "Stylish Tan Heels",
+      "description": "A perfect for any occasion heels. made from high-quality mesh.",
+      "image_url": "https://example.com/images/shoes_heels_default_prod_074.jpg",
+      "size": [
+        "10",
+        "5.5",
+        "6.5",
+        "9.5"
+      ],
+      "color": [
+        "Tan"
+      ],
+      "style": "Heels",
+      "price": 311.95
+    },
+    {
+      "id": "default_prod_075",
+      "name": "Designer Red Heels",
+      "description": "A premium leather construction heels.",
+      "image_url": "https://example.com/images/shoes_heels_default_prod_075.jpg",
+      "size": [
+        "6",
+        "6.5",
+        "9.5"
+      ],
+      "color": [
+        "Red"
+      ],
+      "style": "Heels",
+      "price": 352.28
+    },
+    {
+      "id": "default_prod_076",
+      "name": "Fabulous White Cashmere Sneakers",
+      "description": "A stylish and versatile sneakers. available in White, Gold.",
+      "image_url": "https://example.com/images/shoes_sneakers_default_prod_076.jpg",
+      "size": [
+        "6",
+        "7",
+        "9"
+      ],
+      "color": [
+        "White",
+        "Gold"
+      ],
+      "style": "Sneakers",
+      "price": 64.79
+    },
+    {
+      "id": "default_prod_077",
+      "name": "Premium Beige Loafers",
+      "description": "A premium leather construction loafers.",
+      "image_url": "https://example.com/images/shoes_loafers_default_prod_077.jpg",
+      "size": [
+        "10",
+        "6",
+        "7.5",
+        "9",
+        "9.5"
+      ],
+      "color": [
+        "Beige"
+      ],
+      "style": "Loafers",
+      "price": 114.1
+    },
+    {
+      "id": "default_prod_078",
+      "name": "Vintage Brown Suede Boots",
+      "description": "A elegant and sophisticated boots. available in Brown, White.",
+      "image_url": "https://example.com/images/shoes_boots_default_prod_078.jpg",
+      "size": [
+        "5",
+        "7.5",
+        "9"
+      ],
+      "color": [
+        "Brown",
+        "White"
+      ],
+      "style": "Boots",
+      "price": 354.12
+    },
+    {
+      "id": "default_prod_079",
+      "name": "Outstanding Flats",
+      "description": "A stylish and versatile flats. available in Beige, Brown, made from high-quality wool.",
+      "image_url": "https://example.com/images/shoes_flats_default_prod_079.jpg",
+      "size": [
+        "5",
+        "6",
+        "9"
+      ],
+      "color": [
+        "Beige",
+        "Brown"
+      ],
+      "style": "Flats",
+      "price": 366.42
+    },
+    {
+      "id": "default_prod_080",
+      "name": "Chic Beige Sandals",
+      "description": "A professional and polished sandals. available in Beige, Gray, made from high-quality knit.",
+      "image_url": "https://example.com/images/shoes_sandals_default_prod_080.jpg",
+      "size": [
+        "10",
+        "10.5",
+        "5",
+        "8"
+      ],
+      "color": [
+        "Beige",
+        "Gray"
+      ],
+      "style": "Sandals",
+      "price": 232.83
+    },
+    {
+      "id": "default_prod_081",
+      "name": "Chic Hat",
+      "description": "A premium craftsmanship hat. available in Red, White.",
+      "image_url": "https://example.com/images/accessories_hat_default_prod_081.jpg",
+      "size": [
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Red",
+        "White"
+      ],
+      "style": "Hat",
+      "price": 233.42
+    },
+    {
+      "id": "default_prod_082",
+      "name": "Designer Gold Wallet",
+      "description": "A versatile and practical wallet. available in Gold, Pink.",
+      "image_url": "https://example.com/images/accessories_wallet_default_prod_082.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Gold",
+        "Pink"
+      ],
+      "style": "Wallet",
+      "price": 163.45
+    },
+    {
+      "id": "default_prod_083",
+      "name": "Vintage Brown Linen Handbag",
+      "description": "A premium craftsmanship handbag. made from high-quality suede.",
+      "image_url": "https://example.com/images/accessories_handbag_default_prod_083.jpg",
+      "size": [
+        "Large",
+        "Medium"
+      ],
+      "color": [
+        "Brown"
+      ],
+      "style": "Handbag",
+      "price": 244.14
+    },
+    {
+      "id": "default_prod_084",
+      "name": "Classic Pink Scarf",
+      "description": "A premium craftsmanship scarf. available in Pink, Black, made from high-quality cotton.",
+      "image_url": "https://example.com/images/accessories_scarf_default_prod_084.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Pink",
+        "Black"
+      ],
+      "style": "Scarf",
+      "price": 135.45
+    },
+    {
+      "id": "default_prod_085",
+      "name": "Casual Silver Scarf",
+      "description": "A stylish and functional scarf.",
+      "image_url": "https://example.com/images/accessories_scarf_default_prod_085.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Silver"
+      ],
+      "style": "Scarf",
+      "price": 204.73
+    },
+    {
+      "id": "default_prod_086",
+      "name": "Luxurious Gold Belt",
+      "description": "A premium craftsmanship belt.",
+      "image_url": "https://example.com/images/accessories_belt_default_prod_086.jpg",
+      "size": [
+        "Medium",
+        "Small"
+      ],
+      "color": [
+        "Gold"
+      ],
+      "style": "Belt",
+      "price": 16.48
+    },
+    {
+      "id": "default_prod_087",
+      "name": "Chic Sunglasses",
+      "description": "A fashionable and trendy sunglasses. made from high-quality knit.",
+      "image_url": "https://example.com/images/accessories_sunglasses_default_prod_087.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Pink"
+      ],
+      "style": "Sunglasses",
+      "price": 17.78
+    },
+    {
+      "id": "default_prod_088",
+      "name": "Chic Brown Scarf",
+      "description": "A perfect finishing touch scarf.",
+      "image_url": "https://example.com/images/accessories_scarf_default_prod_088.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "Small"
+      ],
+      "color": [
+        "Brown"
+      ],
+      "style": "Scarf",
+      "price": 191.12
+    },
+    {
+      "id": "default_prod_089",
+      "name": "Comfortable Scarf",
+      "description": "A fashionable and trendy scarf. made from high-quality leather.",
+      "image_url": "https://example.com/images/accessories_scarf_default_prod_089.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "White"
+      ],
+      "style": "Scarf",
+      "price": 133.66
+    },
+    {
+      "id": "default_prod_090",
+      "name": "Modern Canvas Hat",
+      "description": "A classic and sophisticated hat.",
+      "image_url": "https://example.com/images/accessories_hat_default_prod_090.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "Small"
+      ],
+      "color": [
+        "Gold"
+      ],
+      "style": "Hat",
+      "price": 109.63
+    },
+    {
+      "id": "default_prod_091",
+      "name": "Stylish Handbag",
+      "description": "A high-quality materials handbag. available in Red, White, made from high-quality linen.",
+      "image_url": "https://example.com/images/accessories_handbag_default_prod_091.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Red",
+        "White"
+      ],
+      "style": "Handbag",
+      "price": 243.95
+    },
+    {
+      "id": "default_prod_092",
+      "name": "Trendy Tan Sunglasses",
+      "description": "A stylish and functional sunglasses. made from high-quality knit.",
+      "image_url": "https://example.com/images/accessories_sunglasses_default_prod_092.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Tan"
+      ],
+      "style": "Sunglasses",
+      "price": 128.36
+    },
+    {
+      "id": "default_prod_093",
+      "name": "Luxurious Handbag",
+      "description": "A perfect finishing touch handbag.",
+      "image_url": "https://example.com/images/accessories_handbag_default_prod_093.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Pink"
+      ],
+      "style": "Handbag",
+      "price": 55.07
+    },
+    {
+      "id": "default_prod_094",
+      "name": "Stylish Red Handbag",
+      "description": "A versatile and practical handbag. made from high-quality silk.",
+      "image_url": "https://example.com/images/accessories_handbag_default_prod_094.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size"
+      ],
+      "color": [
+        "Red"
+      ],
+      "style": "Handbag",
+      "price": 55.84
+    },
+    {
+      "id": "default_prod_095",
+      "name": "Sophisticated Silver Belt",
+      "description": "A classic and sophisticated belt. available in Silver, Blue, made from high-quality silk.",
+      "image_url": "https://example.com/images/accessories_belt_default_prod_095.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "Small"
+      ],
+      "color": [
+        "Silver",
+        "Blue"
+      ],
+      "style": "Belt",
+      "price": 101.16
+    },
+    {
+      "id": "default_prod_096",
+      "name": "Sophisticated Belt",
+      "description": "A high-quality materials belt. available in Gold, Pink.",
+      "image_url": "https://example.com/images/accessories_belt_default_prod_096.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Gold",
+        "Pink"
+      ],
+      "style": "Belt",
+      "price": 82.32
+    },
+    {
+      "id": "default_prod_097",
+      "name": "Beautiful Scarf",
+      "description": "A classic and sophisticated scarf. made from high-quality velvet.",
+      "image_url": "https://example.com/images/accessories_scarf_default_prod_097.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Gold"
+      ],
+      "style": "Scarf",
+      "price": 130.39
+    },
+    {
+      "id": "default_prod_098",
+      "name": "Comfortable Belt",
+      "description": "A high-quality materials belt. available in Pink, Black.",
+      "image_url": "https://example.com/images/accessories_belt_default_prod_098.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Pink",
+        "Black"
+      ],
+      "style": "Belt",
+      "price": 79.97
+    },
+    {
+      "id": "default_prod_099",
+      "name": "Stylish Pink Hat",
+      "description": "A high-quality materials hat. available in Pink, Black, Navy.",
+      "image_url": "https://example.com/images/accessories_hat_default_prod_099.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "Small"
+      ],
+      "color": [
+        "Pink",
+        "Black",
+        "Navy"
+      ],
+      "style": "Hat",
+      "price": 35.55
+    },
+    {
+      "id": "default_prod_100",
+      "name": "Premium Tan Canvas Wallet",
+      "description": "A perfect finishing touch wallet. available in Tan, Black.",
+      "image_url": "https://example.com/images/accessories_wallet_default_prod_100.jpg",
+      "size": [
+        "Large",
+        "Medium",
+        "One Size",
+        "Small"
+      ],
+      "color": [
+        "Tan",
+        "Black"
+      ],
+      "style": "Wallet",
+      "price": 41.47
+    }
+  ],
+  "metadata": {
+    "total_products": 100,
+    "categories": [
+      "Casual",
+      "Chinos",
+      "Hat",
+      "Wallet",
+      "Flats",
+      "Tank Top",
+      "Cardigan",
+      "Handbag",
+      "Skirt",
+      "Boots",
+      "T-Shirt",
+      "Trousers",
+      "Jeans",
+      "Belt",
+      "Maxi",
+      "Sweater",
+      "Blouse",
+      "Sunglasses",
+      "Loafers",
+      "Business",
+      "Hoodie",
+      "Scarf",
+      "Summer",
+      "Sandals",
+      "Evening",
+      "Polo",
+      "Cocktail",
+      "Sneakers",
+      "Shorts",
+      "Leggings",
+      "Heels",
+      "Oxfords",
+      "Joggers"
+    ],
+    "generated_at": "2024-01-01T00:00:00Z"
+  }
+}

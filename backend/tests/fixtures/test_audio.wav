@@ -1,0 +1,5 @@
+# This is a placeholder for a test audio file
+# In a real implementation, this would be a binary WAV file
+# For testing purposes, we'll create a minimal WAV header
+
+RIFF    WAVE
