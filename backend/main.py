@@ -7,6 +7,8 @@ import os
 from contextlib import asynccontextmanager
 from typing import Dict, Any
 from datetime import datetime
+from pathlib import Path
+import secrets
 
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,6 +23,8 @@ from utils.logging import setup_structured_logging
 from utils.errors import create_error_handler, ServiceError
 from routers import auth
 from routers.auth import set_auth_middleware
+from config import get_settings, validate_required_config
+from migrations import MigrationManager
 
 # Load environment variables from .env if present (enables OPENROUTER_API_KEY, etc.)
 try:
@@ -49,6 +53,69 @@ setup_structured_logging(log_level)
 logger = logging.getLogger(__name__)
 
 
+async def ensure_demo_user(logger: logging.Logger, settings) -> None:
+    """Create a verified demo user in development/debug for easier testing."""
+    try:
+        from services.password_service import PasswordService
+        from database import get_db_context
+
+        email = os.getenv("DEMO_USER_EMAIL", "demo@kiroe.com").lower().strip()
+        password = os.getenv("DEMO_USER_PASSWORD", "DemoPassword123!")
+        tenant_id = os.getenv("DEMO_TENANT_ID", "default")
+
+        async with get_db_context() as db:
+            # If users table is empty, seed demo user (bootstrap)
+            try:
+                cursor = await db.execute("SELECT COUNT(*) FROM users")
+                (user_count,) = await cursor.fetchone()
+            except Exception:
+                user_count = None
+
+            if user_count == 0:
+                logger.info("Users table is empty; seeding demo user for bootstrap")
+                password_service = PasswordService()
+                password_hash = password_service.hash_password(password)
+                now = datetime.utcnow()
+                user_id = f"user_demo_{secrets.token_urlsafe(8)}"
+                await db.execute(
+                    """
+                    INSERT INTO users (id, email, password_hash, tenant_id, is_verified, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (user_id, email, password_hash, tenant_id, True, now, now)
+                )
+                await db.commit()
+                logger.info(f"Created demo user {email} (tenant {tenant_id}) with verified status")
+                return
+
+            # Always ensure demo user exists for local development convenience
+            cursor = await db.execute(
+                "SELECT id FROM users WHERE email = ? AND tenant_id = ?",
+                (email, tenant_id)
+            )
+            row = await cursor.fetchone()
+            if row:
+                logger.info(f"Demo user already exists for tenant {tenant_id}")
+                return
+
+            password_service = PasswordService()
+            password_hash = password_service.hash_password(password)
+            now = datetime.utcnow()
+            user_id = f"user_demo_{secrets.token_urlsafe(8)}"
+
+            await db.execute(
+                """
+                INSERT INTO users (id, email, password_hash, tenant_id, is_verified, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (user_id, email, password_hash, tenant_id, True, now, now)
+            )
+            await db.commit()
+            logger.info(f"Created demo user {email} (tenant {tenant_id}) with verified status")
+    except Exception as e:
+        logger.warning(f"Could not create demo user: {e}")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan manager for startup and shutdown tasks."""
@@ -56,9 +123,28 @@ async def lifespan(app: FastAPI):
     logger.info("Starting e-commerce chatbot backend...")
     
     try:
+        # Load and validate configuration
+        settings = get_settings()
+        logger.info(f"Running in {settings.environment} environment")
+        
+        # Validate required configuration
+        missing_config = validate_required_config()
+        if missing_config:
+            logger.warning(f"Missing configuration: {', '.join(missing_config)}")
+            logger.warning("Some features may not work properly without proper configuration")
+        
+        # Run database migrations
+        db_path = Path(settings.database_url.replace("sqlite:///", ""))
+        migration_manager = MigrationManager(db_path)
+        await migration_manager.apply_migrations()
+        logger.info("Database migrations completed successfully")
+        
         # Initialize database
         await init_db()
         logger.info("Database initialized successfully")
+
+        # Seed demo user for development/debugging
+        await ensure_demo_user(logger, settings)
         
         # Start session cleanup task
         session_manager.start_cleanup_task()
@@ -117,18 +203,22 @@ async def lifespan(app: FastAPI):
         logger.error(f"Error during shutdown: {e}")
 
 
+# Load settings
+settings = get_settings()
+
 # Create FastAPI application
 app = FastAPI(
     title="E-commerce Chatbot API",
     description="Interactive e-commerce catalog chatbot with voice and text support",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    debug=settings.debug
 )
 
-# Configure CORS
+# Configure CORS with settings
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Frontend URL
+    allow_origins=settings.get_cors_origins(),
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
@@ -150,13 +240,33 @@ from middleware.rate_limit_middleware import RateLimitMiddleware
 app.add_middleware(RateLimitMiddleware)
 
 # Create and add authentication middleware
+# Use secure cookie settings based on environment
+cookie_name = settings.session_cookie_name
+if settings.is_production and not cookie_name.startswith("__Host-"):
+    cookie_name = f"__Host-{cookie_name}"
+
+# Determine if running against localhost origins to allow insecure cookies for dev
+cors_origins = settings.get_cors_origins()
+is_localhost = any(origin.startswith("http://localhost") or origin.startswith("http://127.0.0.1") for origin in cors_origins)
+cookie_secure = False if is_localhost else settings.is_production
+
+# If not using secure cookies, __Host- prefix is invalid. Use plain cookie name.
+if not cookie_secure and cookie_name.startswith("__Host-"):
+    cookie_name = settings.session_cookie_name
+
 auth_middleware = AuthMiddleware(
     app=app,
-    cookie_name="session",  # Use __Host-session in production with HTTPS
-    cookie_secure=False,  # Set to True in production with HTTPS
+    cookie_name=cookie_name,
+    cookie_secure=cookie_secure,
     cookie_samesite="lax"
 )
-app.add_middleware(AuthMiddleware)
+# Install middleware with the same cookie configuration so request parsing matches response cookie
+app.add_middleware(
+    AuthMiddleware,
+    cookie_name=cookie_name,
+    cookie_secure=cookie_secure,
+    cookie_samesite="lax"
+)
 
 # Add comprehensive error handler
 error_handler = create_error_handler(logger)
@@ -166,6 +276,10 @@ app.add_exception_handler(Exception, error_handler)
 
 # Set auth middleware instance for routers
 set_auth_middleware(auth_middleware)
+
+# Initialize authentication service with configuration
+from routers.auth import initialize_auth_service
+initialize_auth_service()
 
 # Include routers
 app.include_router(auth.router)

@@ -87,6 +87,57 @@ class MigrationManager:
                 DROP TABLE IF EXISTS users;
                 DROP TABLE IF EXISTS migrations;
                 """
+            ),
+            Migration(
+                version=2,
+                name="add_user_authentication",
+                up_sql="""
+                -- Add authentication fields to users table
+                ALTER TABLE users ADD COLUMN password_hash TEXT;
+                ALTER TABLE users ADD COLUMN is_verified BOOLEAN DEFAULT FALSE;
+                ALTER TABLE users ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+                
+                -- Create index on email for faster lookups
+                CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+                
+                -- Create index on verification status
+                CREATE INDEX IF NOT EXISTS idx_users_is_verified ON users(is_verified);
+                
+                -- Create email_verifications table
+                CREATE TABLE IF NOT EXISTS email_verifications (
+                    id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    verification_code TEXT NOT NULL,
+                    expires_at TIMESTAMP NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                );
+                
+                -- Create indexes for email_verifications table
+                CREATE INDEX IF NOT EXISTS idx_email_verifications_user_id ON email_verifications(user_id);
+                CREATE INDEX IF NOT EXISTS idx_email_verifications_code ON email_verifications(verification_code);
+                CREATE INDEX IF NOT EXISTS idx_email_verifications_expires_at ON email_verifications(expires_at);
+                """,
+                down_sql="""
+                -- Drop email_verifications table
+                DROP TABLE IF EXISTS email_verifications;
+                
+                -- Remove authentication fields from users table
+                -- Note: SQLite doesn't support DROP COLUMN, so we need to recreate the table
+                CREATE TABLE users_backup AS SELECT id, email, tenant_id, created_at FROM users;
+                DROP TABLE users;
+                CREATE TABLE users (
+                    id TEXT PRIMARY KEY,
+                    email TEXT UNIQUE NOT NULL,
+                    tenant_id TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+                INSERT INTO users SELECT * FROM users_backup;
+                DROP TABLE users_backup;
+                
+                -- Recreate original indexes
+                CREATE INDEX IF NOT EXISTS idx_users_tenant_id ON users(tenant_id);
+                """
             )
         ]
     

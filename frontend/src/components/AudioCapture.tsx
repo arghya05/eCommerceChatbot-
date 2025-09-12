@@ -40,7 +40,7 @@ export default function AudioCapture({
   useEffect(() => {
     const checkSupport = () => {
       const hasMediaRecorder = typeof MediaRecorder !== 'undefined'
-      const hasGetUserMedia = navigator.mediaDevices && navigator.mediaDevices.getUserMedia
+      const hasGetUserMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
       const hasAudioContext = typeof AudioContext !== 'undefined' || typeof (window as any).webkitAudioContext !== 'undefined'
       
       setIsSupported(hasMediaRecorder && hasGetUserMedia && hasAudioContext)

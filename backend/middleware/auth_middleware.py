@@ -31,6 +31,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
         "/redoc",
         "/auth/login",
         "/auth/register",
+        "/auth/verify-email",
+        "/auth/resend-verification",
         "/ws/stats",
         "/api/voice-to-text/formats",
         "/api/voice-to-text",  # Allow voice-to-text for demo purposes
@@ -115,7 +117,15 @@ class AuthMiddleware(BaseHTTPMiddleware):
         if not auth_context:
             # Record authentication failure for missing session
             metrics_service.record_auth_failure("missing_session", self._get_client_ip(request))
-            return self._create_auth_error_response("Authentication required")
+            
+            # For API requests, return JSON error
+            if request.url.path.startswith("/api/") or request.headers.get("accept", "").startswith("application/json"):
+                return self._create_auth_error_response("Authentication required")
+            
+            # For web requests, redirect to login page
+            from fastapi.responses import RedirectResponse
+            login_url = f"/auth/login?redirect={request.url.path}"
+            return RedirectResponse(url=login_url, status_code=302)
         
         # CSRF protection for state-changing operations
         if self._requires_csrf_protection(request):

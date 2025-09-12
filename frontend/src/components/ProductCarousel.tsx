@@ -33,9 +33,12 @@ export default function ProductCarousel({
   useEffect(() => {
     checkScrollPosition()
     const container = scrollContainerRef.current
-    if (container) {
-      container.addEventListener('scroll', checkScrollPosition)
-      return () => container.removeEventListener('scroll', checkScrollPosition)
+    if (!container) return
+    container.addEventListener('scroll', checkScrollPosition)
+    window.addEventListener('resize', checkScrollPosition)
+    return () => {
+      container.removeEventListener('scroll', checkScrollPosition)
+      window.removeEventListener('resize', checkScrollPosition)
     }
   }, [products])
 
@@ -49,6 +52,18 @@ export default function ProductCarousel({
         behavior: 'smooth'
       })
     }
+  }
+
+  // Page-like incremental scroll (more intuitive than jump-to-end)
+  const scrollByPage = (direction: 'left' | 'right') => {
+    if (!scrollContainerRef.current) return
+    stopAutoScroll()
+    const { clientWidth } = scrollContainerRef.current
+    const delta = Math.max(200, Math.floor(clientWidth * 0.9))
+    scrollContainerRef.current.scrollBy({
+      left: direction === 'left' ? -delta : delta,
+      behavior: 'smooth'
+    })
   }
 
   // Auto-scroll functionality
@@ -83,6 +98,23 @@ export default function ProductCarousel({
       autoScrollIntervalRef.current = null
     }
     setIsAutoScrolling(false)
+  }
+
+  // Scroll exactly one product card at a time
+  const scrollByItem = (direction: 'left' | 'right') => {
+    const container = scrollContainerRef.current
+    if (!container) return
+    stopAutoScroll()
+    const firstChild = container.firstElementChild as HTMLElement | null
+    if (!firstChild) return
+    const cardWidth = firstChild.getBoundingClientRect().width
+    const computed = getComputedStyle(container)
+    const gap = parseFloat(computed.columnGap || computed.gap || '0') || 0
+    const delta = cardWidth + gap
+    container.scrollBy({
+      left: direction === 'left' ? -delta : delta,
+      behavior: 'smooth'
+    })
   }
 
   // Handle mouse movement for auto-scroll
@@ -159,18 +191,18 @@ export default function ProductCarousel({
   return (
     <div 
       ref={carouselRef}
-      className={`relative bg-white rounded-lg border border-gray-200 p-4 ${className} ${isAutoScrolling ? 'cursor-grabbing' : ''}`}
+      className={`group relative bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-3 sm:p-4 ${className} ${isAutoScrolling ? 'cursor-grabbing' : ''}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-medium text-gray-900">
+        <h3 className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100">
           Recommended Products ({products.length})
         </h3>
         
         {/* Navigation buttons - only show on desktop when scrolling is possible */}
         {(canScrollLeft || canScrollRight) && (
-          <div className="hidden md:flex space-x-1">
+          <div className="flex space-x-1">
             <button
               onClick={() => scroll('left')}
               className="p-1 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
@@ -194,37 +226,45 @@ export default function ProductCarousel({
       </div>
 
       {/* Auto-scroll hover zones */}
+      {/* Decorative gradient hints removed to avoid duplicate arrows */}
+
+      {/* Overlay navigation buttons (always clickable) */}
       {canScrollLeft && (
-        <div className="absolute left-4 top-16 bottom-4 w-20 bg-gradient-to-r from-white/80 to-transparent pointer-events-none z-10 flex items-center justify-start pl-2">
-          <div className={`transition-opacity duration-200 ${isAutoScrolling ? 'opacity-100' : 'opacity-0 group-hover:opacity-60'}`}>
-            <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </div>
-        </div>
+        <button
+          type="button"
+          aria-label="Scroll left"
+          onClick={() => scrollByItem('left')}
+          className="hidden md:flex items-center justify-center absolute top-1/2 -translate-y-1/2 left-1 sm:left-2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 dark:bg-gray-800/90 shadow hover:bg-white dark:hover:bg-gray-800"
+        >
+          <svg className="w-4 h-4 text-gray-700 dark:text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
       )}
-      
       {canScrollRight && (
-        <div className="absolute right-4 top-16 bottom-4 w-20 bg-gradient-to-l from-white/80 to-transparent pointer-events-none z-10 flex items-center justify-end pr-2">
-          <div className={`transition-opacity duration-200 ${isAutoScrolling ? 'opacity-100' : 'opacity-0 group-hover:opacity-60'}`}>
-            <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </div>
-        </div>
+        <button
+          type="button"
+          aria-label="Scroll right"
+          onClick={() => scrollByItem('right')}
+          className="hidden md:flex items-center justify-center absolute top-1/2 -translate-y-1/2 right-1 sm:right-2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 dark:bg-gray-800/90 shadow hover:bg-white dark:hover:bg-gray-800"
+        >
+          <svg className="w-4 h-4 text-gray-700 dark:text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       )}
 
       {/* Scrollable container */}
       <div
         ref={scrollContainerRef}
-        className="flex space-x-3 overflow-x-auto scrollbar-hide pb-2 group"
+        className="flex gap-2 sm:gap-3 overflow-x-auto scrollbar-hide pb-1.5 sm:pb-2 snap-x snap-mandatory"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {products.map((product) => (
           <div
             key={product.id}
             onClick={() => handleProductClick(product)}
-            className="flex-shrink-0 w-48 sm:w-52 md:w-56 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer group"
+            className="flex-shrink-0 w-[70vw] xs:w-60 sm:w-56 md:w-60 lg:w-64 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer snap-start"
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
@@ -235,7 +275,7 @@ export default function ProductCarousel({
             }}
           >
             {/* Product image */}
-            <div className="aspect-square w-full bg-gray-100 rounded-t-lg overflow-hidden">
+            <div className="aspect-square w-full bg-gray-100 dark:bg-gray-700 rounded-t-lg overflow-hidden">
               {product.image_url && product.image_url.trim() !== '' ? (
                 <img
                   src={product.image_url}
@@ -250,7 +290,7 @@ export default function ProductCarousel({
                 />
               ) : (
                 // Show placeholder when image_url is empty or null
-                <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-700">
                   <svg 
                     className="w-12 h-12 text-gray-400" 
                     fill="none" 
@@ -269,24 +309,24 @@ export default function ProductCarousel({
             </div>
 
             {/* Product details */}
-            <div className="p-3">
-              <h4 className="font-medium text-sm text-gray-900 line-clamp-2 mb-1">
+            <div className="p-2.5 sm:p-3">
+              <h4 className="font-medium text-sm text-gray-900 dark:text-gray-100 line-clamp-2 mb-1">
                 {product.name}
               </h4>
               
-              <p className="text-xs text-gray-600 line-clamp-2 mb-2">
+              <p className="text-xs text-gray-600 dark:text-gray-300 line-clamp-2 mb-2">
                 {product.description}
               </p>
 
               {/* Price and relevance score */}
               <div className="flex items-center justify-between mb-2">
                 {product.price && (
-                  <span className="text-sm font-semibold text-gray-900">
+                  <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                     {formatPrice(product.price)}
                   </span>
                 )}
                 {product.relevance_score && (
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-gray-500 dark:text-gray-300">
                     {Math.round(product.relevance_score * 100)}% match
                   </span>
                 )}
@@ -295,20 +335,20 @@ export default function ProductCarousel({
               {/* Product attributes */}
               <div className="space-y-1">
                 {product.style && (
-                  <div className="text-xs text-gray-600">
+                  <div className="text-xs text-gray-600 dark:text-gray-300">
                     <span className="font-medium">Style:</span> {product.style}
                   </div>
                 )}
                 
                 {product.color && product.color.length > 0 && (
-                  <div className="text-xs text-gray-600">
+                  <div className="text-xs text-gray-600 dark:text-gray-300">
                     <span className="font-medium">Colors:</span> {product.color.slice(0, 3).join(', ')}
                     {product.color.length > 3 && ` +${product.color.length - 3} more`}
                   </div>
                 )}
                 
                 {product.size && product.size.length > 0 && (
-                  <div className="text-xs text-gray-600">
+                  <div className="text-xs text-gray-600 dark:text-gray-300">
                     <span className="font-medium">Sizes:</span> {product.size.slice(0, 4).join(', ')}
                     {product.size.length > 4 && ` +${product.size.length - 4} more`}
                   </div>
@@ -321,7 +361,7 @@ export default function ProductCarousel({
 
       {/* Mobile scroll indicator */}
       <div className="md:hidden flex justify-center mt-2">
-        <div className="text-xs text-gray-500">
+        <div className="text-xs text-gray-500 dark:text-gray-300">
           Swipe to see more products →
         </div>
       </div>

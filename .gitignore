@@ -62,3 +62,6 @@ htmlcov/
 
 # pytest
 .pytest_cache/
+
+#miniLLM
+miniLLM

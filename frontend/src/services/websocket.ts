@@ -28,6 +28,7 @@ export class ChatWebSocketClient {
     return new Promise((resolve, reject) => {
       try {
         this.ws = new WebSocket(url)
+        const connectStartedAt = Date.now()
         
         this.ws.onopen = () => {
           debugLog('Connection', 'WebSocket connected successfully', { url, attempts: this.reconnectAttempts })
@@ -68,14 +69,20 @@ export class ChatWebSocketClient {
         }
         
         this.ws.onerror = (error) => {
-          console.error('WebSocket error:', error)
+          const ageMs = Date.now() - connectStartedAt
+          // Suppress noisy transient errors during initial connect/reload
+          if (ageMs < 2500) {
+            debugLog('Transient Error', 'Suppressed initial WebSocket error', { url, ageMs })
+            return
+          }
+          console.warn('WebSocket error:', { url, error })
           const wsError = new Error('WebSocket connection error')
           this.errorCallbacks.forEach(callback => callback(wsError))
-          reject(wsError)
+          // Do not reject here; allow onclose to handle reconnection
         }
         
         this.ws.onclose = (event) => {
-          console.log('WebSocket closed:', event.code, event.reason)
+          console.log('WebSocket closed:', event.code, event.reason, 'url:', url)
           this.connectionCallbacks.forEach(callback => callback(false))
           
           if (!event.wasClean && this.reconnectAttempts < this.maxReconnectAttempts) {

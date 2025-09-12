@@ -346,8 +346,14 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             )
         
         # Validate CSRF token
-        expected_token = self._generate_csrf_token(auth_context)
-        if not secrets.compare_digest(csrf_token, expected_token):
+        expected_hashed_token = self._generate_csrf_token(auth_context)
+        # Also accept the token format used by AuthMiddleware for compatibility
+        expected_simple_token = f"csrf_{auth_context.session_id[:16]}"
+        
+        if not (
+            secrets.compare_digest(csrf_token, expected_hashed_token) or
+            secrets.compare_digest(csrf_token, expected_simple_token)
+        ):
             raise AuthorizationError(
                 "CSRF token validation failed",
                 error_code="CSRF_TOKEN_INVALID",

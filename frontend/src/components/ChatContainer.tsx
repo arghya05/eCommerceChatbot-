@@ -15,6 +15,7 @@ export default function ChatContainer() {
   
   const wsClient = useRef<ChatWebSocketClient | null>(null)
   const pendingResponseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const suppressErrorsUntil = useRef<number>(0)
 
   const clearPendingTimer = useCallback(() => {
     if (pendingResponseTimer.current) {
@@ -77,6 +78,10 @@ export default function ChatContainer() {
   }, [clearPendingTimer])
 
   const handleWebSocketError = useCallback((error: Error) => {
+    // Suppress transient errors during initial handshake/reconnect grace window
+    if (Date.now() < suppressErrorsUntil.current) {
+      return
+    }
     console.error('WebSocket error:', error)
     setIsLoading(false)
     clearPendingTimer()
@@ -92,10 +97,54 @@ export default function ChatContainer() {
         // Set up event handlers
         wsClient.current.onMessage(handleWebSocketMessage)
         wsClient.current.onError(handleWebSocketError)
-        wsClient.current.onConnectionChange(setIsConnected)
+        wsClient.current.onConnectionChange((connected) => {
+          setIsConnected(connected)
+          if (connected) {
+            // Clear any stale error banners once connected
+            setError(null)
+          }
+        })
         
-        // Connect to WebSocket
-        const wsUrl = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000/ws/chat'
+        // Connect to WebSocket with dynamic scheme/host to avoid mixed-content and auth issues
+        const wsUrl = (() => {
+          // 1) Explicit WS URL wins
+          const explicit = process.env.NEXT_PUBLIC_WS_URL
+          if (explicit && explicit.trim()) return explicit
+
+          // 2) Derive from API URL (common in dev: http://localhost:8000)
+          const apiUrl = process.env.NEXT_PUBLIC_API_URL
+          if (apiUrl && apiUrl.trim()) {
+            try {
+              const api = new URL(apiUrl)
+              const wsScheme = api.protocol === 'https:' ? 'wss:' : 'ws:'
+              return `${wsScheme}//${api.host}/ws/chat`
+            } catch (_) {
+              // fall through to same-origin
+            }
+          }
+
+          // 3) Same-origin fallback (works when Next can proxy WS)
+          if (typeof window !== 'undefined') {
+            const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
+            const host = window.location.host
+            const basePath = process.env.NEXT_PUBLIC_WS_BASE_PATH || ''
+            // Special-case: Next dev server (localhost:3000) usually cannot proxy WS rewrites
+            const isLocalNextDev = window.location.hostname === 'localhost' && window.location.port === '3000'
+            if (isLocalNextDev) {
+              const devScheme = window.location.protocol === 'https:' ? 'wss' : 'ws'
+              return `${devScheme}://localhost:8000/ws/chat`
+            }
+            return `${protocol}://${host}${basePath}/ws/chat`
+          }
+
+          // 4) Final hardcoded fallback
+          return 'ws://localhost:8000/ws/chat'
+        })()
+        if (process.env.NODE_ENV !== 'production') {
+          console.log('Connecting WebSocket to:', wsUrl)
+        }
+        // Set a short grace period to ignore transient errors while connecting
+        suppressErrorsUntil.current = Date.now() + 2500
         await wsClient.current.connect(wsUrl)
         
       } catch (error) {
@@ -246,7 +295,7 @@ export default function ChatContainer() {
   }, [startLoadingWithTimeout])
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="min-h-dvh max-w-7xl mx-auto flex flex-col gap-2 sm:gap-3">
       <ChatInterface
         messages={messages}
         onSendMessage={handleSendMessage}
@@ -260,7 +309,7 @@ export default function ChatContainer() {
       
       {/* Connection status overlay */}
       {!isConnected && (
-        <div className="fixed top-4 right-4 bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg">
+        <div className="fixed top-3 right-3 sm:top-4 sm:right-4 bg-red-500 text-white px-3 py-2 sm:px-4 sm:py-2 rounded-lg shadow-lg z-40">
           <div className="flex items-center space-x-2">
             <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
             <span className="text-sm">Reconnecting...</span>
@@ -270,7 +319,7 @@ export default function ChatContainer() {
       
       {/* Error toast */}
       {error && (
-        <div className="fixed bottom-4 right-4 bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg max-w-sm">
+        <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 bg-red-500 text-white px-3 py-2 sm:px-4 sm:py-2 rounded-lg shadow-lg max-w-[90vw] sm:max-w-sm z-40">
           <div className="flex items-start justify-between">
             <p className="text-sm">{error}</p>
             <button

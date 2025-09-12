@@ -397,15 +397,42 @@ def create_error_handler(logger: logging.Logger):
         
         # Handle HTTPException
         elif isinstance(exc, HTTPException):
-            error_response = ErrorResponse(
-                error_code=f"HTTP_{exc.status_code}",
-                message=exc.detail,
-                request_id=getattr(request.state, 'request_id', None),
-                timestamp=datetime.utcnow().isoformat() + 'Z',
-                category=_get_category_for_status_code(exc.status_code),
-                severity=ErrorSeverity.MEDIUM,
-                user_message=_get_user_message_for_status_code(exc.status_code)
-            )
+            # Handle both string and dict detail formats
+            if isinstance(exc.detail, dict):
+                # Extract fields from dictionary detail
+                error_code = exc.detail.get("error_code", f"HTTP_{exc.status_code}")
+                message = exc.detail.get("message", str(exc.detail))
+                user_message = exc.detail.get("user_message", _get_user_message_for_status_code(exc.status_code))
+                category_str = exc.detail.get("category", _get_category_for_status_code(exc.status_code).value)
+                details = exc.detail.get("details")
+                
+                # Convert category string to enum if needed
+                try:
+                    category = ErrorCategory(category_str) if isinstance(category_str, str) else category_str
+                except ValueError:
+                    category = _get_category_for_status_code(exc.status_code)
+                
+                error_response = ErrorResponse(
+                    error_code=error_code,
+                    message=message,
+                    request_id=getattr(request.state, 'request_id', None),
+                    timestamp=datetime.utcnow().isoformat() + 'Z',
+                    category=category,
+                    severity=ErrorSeverity.MEDIUM,
+                    user_message=user_message,
+                    details=details
+                )
+            else:
+                # Handle string detail format
+                error_response = ErrorResponse(
+                    error_code=f"HTTP_{exc.status_code}",
+                    message=str(exc.detail),
+                    request_id=getattr(request.state, 'request_id', None),
+                    timestamp=datetime.utcnow().isoformat() + 'Z',
+                    category=_get_category_for_status_code(exc.status_code),
+                    severity=ErrorSeverity.MEDIUM,
+                    user_message=_get_user_message_for_status_code(exc.status_code)
+                )
             
             log_error_with_context(
                 logger,
